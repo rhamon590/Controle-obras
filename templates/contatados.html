@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-phone"></i>
+Pessoas que entrei em contato
+</h2>
+
+<table class="tabela">
+
+<thead>
+<tr>
+<th>Nome</th>
+<th>Telefone</th>
+<th>Função</th>
+<th>Status</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for c in colaboradores %}
+
+<tr>
+
+<td>{{ c.nome }}</td>
+
+<td>{{ c.telefone }}</td>
+
+<td>{{ c.funcao }}</td>
+
+<td>
+<span class="status {{ c.status|lower|replace(' ','') }}">
+{{ c.status }}
+</span>
+</td>
+
+<td>
+
+<form action="/atualizar_status/{{ c.id }}" method="POST">
+
+<select name="status" onchange="this.form.submit()" class="status-select">
+
+<option value="Contatado" {% if c.status == "Contatado" %}selected{% endif %}>
+Contatado
+</option>
+
+<option value="Confirmou" {% if c.status == "Confirmou" %}selected{% endif %}>
+Confirmou
+</option>
+
+<option value="Aguardando retorno" {% if c.status == "Aguardando retorno" %}selected{% endif %}>
+Aguardando retorno
+</option>
+
+<option value="Não respondeu" {% if c.status == "Não respondeu" %}selected{% endif %}>
+Não respondeu
+</option>
+
+<option value="Sem interesse" {% if c.status == "Sem interesse" %}selected{% endif %}>
+Sem interesse
+</option>
+
+</select>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<style>
+
+.tabela{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+.tabela th{
+background:#0f172a;
+color:white;
+padding:10px;
+text-align:left;
+}
+
+.tabela td{
+padding:10px;
+border-bottom:1px solid #e2e8f0;
+}
+
+.tabela tr:hover{
+background:#f1f5f9;
+}
+
+/* STATUS CORES */
+
+.status{
+padding:4px 10px;
+border-radius:6px;
+font-size:13px;
+font-weight:600;
+}
+
+.status.contatado{
+background:#dbeafe;
+color:#1e40af;
+}
+
+.status.confirmou{
+background:#dcfce7;
+color:#166534;
+}
+
+.status.aguardandoretorno{
+background:#fef9c3;
+color:#854d0e;
+}
+
+.status.nãorespondeu{
+background:#fee2e2;
+color:#991b1b;
+}
+
+.status.seminteresse{
+background:#e5e7eb;
+color:#374151;
+}
+
+.status-select{
+padding:5px;
+border-radius:6px;
+border:1px solid #cbd5e1;
+}
+
+</style>
+
+{% endblock %}

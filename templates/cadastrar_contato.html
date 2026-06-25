@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">
+<i class="fa-solid fa-address-book"></i>
+Cadastrar Contato
+</h2>
+
+<form action="/salvar_contato" method="POST">
+
+<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+
+<div>
+<label>Nome</label>
+<input type="text" name="nome" required>
+</div>
+
+<div>
+<label>Função</label>
+<input type="text" name="funcao">
+</div>
+
+<div>
+<label>Indicado por</label>
+<input type="text" name="indicado">
+</div>
+
+<div>
+<label>Data de Chegada</label>
+<input type="date" name="chegada">
+</div>
+
+</div>
+
+<br>
+
+<button type="submit" class="btn-salvar">
+<i class="fa-solid fa-save"></i>
+Cadastrar Contato
+</button>
+
+</form>
+
+</div>
+
+<style>
+
+label{
+display:block;
+font-size:14px;
+margin-bottom:6px;
+color:#475569;
+}
+
+input{
+width:100%;
+padding:10px;
+border-radius:6px;
+border:1px solid #cbd5e1;
+font-size:14px;
+}
+
+input:focus{
+outline:none;
+border:1px solid #2563eb;
+}
+
+.btn-salvar{
+background:#2563eb;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+}
+
+.btn-salvar:hover{
+background:#1d4ed8;
+}
+
+</style>
+
+<div class="card" style="margin-top:20px;">
+
+<h3>
+<i class="fa-solid fa-file-excel"></i>
+Importar Planilha
+</h3>
+
+<form action="/importar_planilha" method="POST" enctype="multipart/form-data">
+
+<input type="file" name="arquivo" accept=".xlsx,.xls" required>
+
+<br><br>
+
+<button type="submit" class="btn-salvar">
+<i class="fa-solid fa-upload"></i>
+Importar Planilha
+</button>
+
+</form>
+
+<p style="font-size:13px;color:#64748b;margin-top:10px;">
+Formato da planilha: Nome | Função | Indicado | Chegada
+</p>
+
+</div> 
+
+{% endblock %}

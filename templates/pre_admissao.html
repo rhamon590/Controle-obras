@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pré Admissão</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f1f5f9;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:600px;
+margin:auto;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#2563eb;
+color:white;
+padding:12px;
+border:none;
+border-radius:5px;
+width:100%;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Pré-Admissão</h1>
+
+<form method="POST">
+
+<input name="nome" placeholder="Nome completo" required>
+
+<input name="cpf" placeholder="CPF" required>
+
+<input name="telefone" placeholder="Telefone">
+
+<input name="endereco" placeholder="Endereço">
+
+<input name="cidade" placeholder="Cidade">
+
+<input name="funcao" placeholder="Função">
+
+<button type="submit">Enviar Pré-Admissão</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

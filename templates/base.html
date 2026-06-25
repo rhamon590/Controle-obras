@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistema de Gestão de Colaboradores</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+
+--primary:#3b82f6;
+--primary2:#8b5cf6;
+
+--dark:#020617;
+--dark2:#0f172a;
+
+--gray:#94a3b8;
+
+--card:rgba(15,23,42,0.72);
+
+--border:rgba(255,255,255,0.08);
+
+--white:#f8fafc;
+
+}
+
+/* RESET */
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+/* BODY */
+
+body{
+
+font-family:'Segoe UI',sans-serif;
+
+background:
+radial-gradient(circle at top left,#1d4ed8 0%,transparent 25%),
+radial-gradient(circle at bottom right,#7c3aed 0%,transparent 25%),
+linear-gradient(135deg,#020617,#0f172a,#111827);
+
+background-size:400% 400%;
+
+animation:bgAnimado 15s ease infinite;
+
+color:var(--white);
+
+display:flex;
+
+overflow-x:hidden;
+
+}
+
+/* ANIMAÇÃO FUNDO */
+
+@keyframes bgAnimado{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* PARTÍCULAS */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background-image:
+radial-gradient(
+rgba(255,255,255,0.08) 1px,
+transparent 1px
+);
+
+background-size:35px 35px;
+
+animation:particulas 25s linear infinite;
+
+pointer-events:none;
+
+opacity:0.25;
+
+}
+
+@keyframes particulas{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-120px);
+}
+
+}
+
+/* SIDEBAR */
+
+.sidebar{
+
+width:270px;
+
+height:100vh;
+
+position:fixed;
+
+top:0;
+left:0;
+
+padding:25px 18px;
+
+background:rgba(2,6,23,0.82);
+
+backdrop-filter:blur(20px);
+
+border-right:1px solid rgba(255,255,255,0.08);
+
+display:flex;
+
+flex-direction:column;
+
+z-index:100;
+
+animation:sidebarEntrada 1s ease;
+
+}
+
+@keyframes sidebarEntrada{
+
+from{
+
+opacity:0;
+
+transform:translateX(-40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+
+/* LOGO */
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+margin-bottom:40px;
+
+font-size:22px;
+
+font-weight:800;
+
+background:linear-gradient(
+to right,
+#60a5fa,
+#c084fc
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.logo i{
+
+font-size:28px;
+
+}
+
+/* MENU */
+
+.sidebar nav{
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+}
+
+.sidebar nav a{
+
+position:relative;
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+padding:14px 16px;
+
+border-radius:16px;
+
+text-decoration:none;
+
+color:#cbd5e1;
+
+font-weight:500;
+
+overflow:hidden;
+
+transition:0.35s;
+
+}
+
+.sidebar nav a::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+top:0;
+
+width:0%;
+height:100%;
+
+background:linear-gradient(
+90deg,
+rgba(59,130,246,0.18),
+rgba(139,92,246,0.18)
+);
+
+transition:0.4s;
+
+z-index:-1;
+
+}
+
+.sidebar nav a:hover::before,
+.sidebar nav a.active::before{
+
+width:100%;
+
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active{
+
+transform:translateX(6px);
+
+color:white;
+
+box-shadow:
+0 8px 20px rgba(0,0,0,0.25);
+
+}
+
+.sidebar nav a i{
+
+font-size:17px;
+
+min-width:20px;
+
+}
+
+/* MAIN */
+
+.main{
+
+margin-left:270px;
+
+width:100%;
+
+min-height:100vh;
+
+}
+
+/* TOPBAR */
+
+.topbar{
+
+position:sticky;
+
+top:0;
+
+z-index:50;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:18px 28px;
+
+background:rgba(15,23,42,0.65);
+
+backdrop-filter:blur(18px);
+
+border-bottom:1px solid rgba(255,255,255,0.08);
+
+}
+
+/* TOP LEFT */
+
+.top-left{
+
+display:flex;
+
+align-items:center;
+
+gap:20px;
+
+}
+
+.top-left h1{
+
+font-size:28px;
+
+font-weight:800;
+
+background:linear-gradient(
+to right,
+#60a5fa,
+#c084fc
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+/* SEARCH */
+
+.search{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+background:rgba(255,255,255,0.06);
+
+border:1px solid rgba(255,255,255,0.08);
+
+padding:10px 14px;
+
+border-radius:14px;
+
+transition:0.3s;
+
+}
+
+.search:focus-within{
+
+border-color:#60a5fa;
+
+box-shadow:
+0 0 20px rgba(96,165,250,0.25);
+
+}
+
+.search i{
+
+color:#94a3b8;
+
+}
+
+.search input{
+
+border:none;
+
+outline:none;
+
+background:none;
+
+color:white;
+
+font-size:14px;
+
+width:220px;
+
+}
+
+.search input::placeholder{
+
+color:#94a3b8;
+
+}
+
+/* RIGHT */
+
+.top-right{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+}
+
+/* BOTÃO */
+
+.icon-btn{
+
+width:44px;
+height:44px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:14px;
+
+background:rgba(255,255,255,0.06);
+
+border:1px solid rgba(255,255,255,0.08);
+
+cursor:pointer;
+
+transition:0.3s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.icon-btn::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.12),
+transparent
+);
+
+transform:translateX(-100%);
+
+}
+
+.icon-btn:hover::before{
+
+animation:shine 1s;
+
+}
+
+@keyframes shine{
+
+100%{
+transform:translateX(100%);
+}
+
+}
+
+.icon-btn:hover{
+
+transform:translateY(-4px);
+
+background:rgba(255,255,255,0.09);
+
+}
+
+.icon-btn i{
+
+font-size:16px;
+
+}
+
+/* USER */
+
+.user{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+padding:10px 16px;
+
+border-radius:14px;
+
+background:rgba(255,255,255,0.06);
+
+border:1px solid rgba(255,255,255,0.08);
+
+font-size:14px;
+
+font-weight:600;
+
+}
+
+.user i{
+
+width:38px;
+height:38px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:12px;
+
+background:linear-gradient(
+135deg,
+#3b82f6,
+#8b5cf6
+);
+
+}
+
+/* CONTENT */
+
+.content{
+
+padding:30px;
+
+animation:contentFade 1s ease;
+
+}
+
+@keyframes contentFade{
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* CARDS */
+
+.dashboard-cards{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(240px,1fr));
+
+gap:22px;
+
+margin-bottom:35px;
+
+}
+
+/* CARD */
+
+.stat{
+
+position:relative;
+
+overflow:hidden;
+
+background:var(--card);
+
+backdrop-filter:blur(18px);
+
+border:1px solid var(--border);
+
+border-radius:24px;
+
+padding:24px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+transition:0.4s;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,0.35);
+
+animation:cardAnim 0.8s ease;
+
+}
+
+@keyframes cardAnim{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.stat::before{
+
+content:"";
+
+position:absolute;
+
+width:220px;
+height:220px;
+
+background:rgba(255,255,255,0.04);
+
+border-radius:50%;
+
+top:-120px;
+right:-120px;
+
+}
+
+.stat::after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.08),
+transparent
+);
+
+transform:translateX(-100%);
+
+}
+
+.stat:hover::after{
+
+animation:shine 1s;
+
+}
+
+.stat:hover{
+
+transform:
+translateY(-10px)
+scale(1.02);
+
+box-shadow:
+0 20px 45px rgba(0,0,0,0.45);
+
+}
+
+/* INFO */
+
+.stat-info h3{
+
+font-size:14px;
+
+color:#cbd5e1;
+
+font-weight:500;
+
+}
+
+.stat-info p{
+
+font-size:36px;
+
+font-weight:800;
+
+margin-top:8px;
+
+}
+
+/* ICON */
+
+.stat i{
+
+width:72px;
+height:72px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:22px;
+
+font-size:26px;
+
+color:white;
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-6px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* CORES */
+
+.blue{
+background:linear-gradient(
+135deg,
+#2563eb,
+#60a5fa
+);
+}
+
+.green{
+background:linear-gradient(
+135deg,
+#16a34a,
+#4ade80
+);
+}
+
+.orange{
+background:linear-gradient(
+135deg,
+#f59e0b,
+#fbbf24
+);
+}
+
+.purple{
+background:linear-gradient(
+135deg,
+#7c3aed,
+#c084fc
+);
+}
+
+/* SCROLL */
+
+::-webkit-scrollbar{
+
+width:7px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:rgba(255,255,255,0.2);
+
+border-radius:20px;
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:950px){
+
+.sidebar{
+
+width:90px;
+
+padding:20px 10px;
+
+}
+
+.logo span,
+.sidebar nav a span{
+
+display:none;
+
+}
+
+.sidebar nav a{
+
+justify-content:center;
+
+}
+
+.main{
+
+margin-left:90px;
+
+}
+
+}
+
+@media(max-width:700px){
+
+.topbar{
+
+flex-direction:column;
+
+gap:15px;
+
+align-items:flex-start;
+
+}
+
+.top-left{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+}
+
+.search input{
+
+width:100%;
+
+}
+
+.content{
+
+padding:18px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-users"></i>
+
+<span>EFETIVO OBRAS</span>
+
+</div>
+
+<nav>
+
+<a href="/" class="active">
+<i class="fa-solid fa-chart-line"></i>
+<span>Dashboard</span>
+</a>
+
+<a href="/colaboradores">
+<i class="fa-solid fa-user-group"></i>
+<span>Colaboradores</span>
+</a>
+
+<a href="/cadastrar">
+<i class="fa-solid fa-user-plus"></i>
+<span>Cadastrar</span>
+</a>
+
+<a href="/contatados">
+<i class="fa-solid fa-phone"></i>
+<span>Contatos</span>
+</a>
+
+<a href="/retornos">
+<i class="fa-solid fa-reply"></i>
+<span>Retornos</span>
+</a>
+
+<a href="/pre_admissao">
+<i class="fa-solid fa-file-signature"></i>
+<span>Pré Admissão</span>
+</a>
+
+<a href="/exportar_excel">
+<i class="fa-solid fa-file-excel"></i>
+<span>Exportar</span>
+</a>
+
+</nav>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div class="top-left">
+
+<h1>Dashboard</h1>
+
+<div class="search">
+
+<i class="fa-solid fa-search"></i>
+
+<input type="text"
+placeholder="Buscar colaboradores...">
+
+</div>
+
+</div>
+
+<div class="top-right">
+
+<div class="icon-btn">
+<i class="fa-solid fa-bell"></i>
+</div>
+
+<div class="icon-btn">
+<i class="fa-solid fa-gear"></i>
+</div>
+
+<div class="user">
+
+<i class="fa-solid fa-user"></i>
+
+Administrador
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<div class="dashboard-cards">
+
+<div class="stat">
+
+<div class="stat-info">
+<h3>Total Colaboradores</h3>
+<p>{{ total_colaboradores }}</p>
+</div>
+
+<i class="fa-solid fa-users blue"></i>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-info">
+<h3>Contatos Feitos</h3>
+<p>{{ total_contatos }}</p>
+</div>
+
+<i class="fa-solid fa-phone green"></i>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-info">
+<h3>Retornos</h3>
+<p>{{ total_retornos }}</p>
+</div>
+
+<i class="fa-solid fa-reply orange"></i>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-info">
+<h3>Admitidos</h3>
+<p>{{ total_admitidos }}</p>
+</div>
+
+<i class="fa-solid fa-user-check purple"></i>
+
+</div>
+
+</div>
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width:1000px;margin:auto;">
+
+<h2 style="margin-bottom:20px;">Editar Colaborador</h2>
+
+<form method="post" style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+
+<div>
+<label>Nome</label>
+<input type="text" name="nome" value="{{colaborador['nome']}}">
+</div>
+
+<div>
+<label>Endereço</label>
+<input type="text" name="endereco" value="{{colaborador['endereco']}}">
+</div>
+
+<div>
+<label>Bairro</label>
+<input type="text" name="bairro" value="{{colaborador['bairro']}}">
+</div>
+
+<div>
+<label>CEP</label>
+<input type="text" name="cep" value="{{colaborador['cep']}}">
+</div>
+
+<div>
+<label>Cidade</label>
+<input type="text" name="cidade" value="{{colaborador['cidade']}}">
+</div>
+
+<div>
+<label>Naturalidade</label>
+<input type="text" name="naturalidade" value="{{colaborador['naturalidade']}}">
+</div>
+
+<div>
+<label>Data Nascimento</label>
+<input type="date" name="data_nascimento" value="{{colaborador['data_nascimento']}}">
+</div>
+
+<div>
+<label>Telefone</label>
+<input type="text" name="telefone" value="{{colaborador['telefone']}}">
+</div>
+
+<div>
+<label>Cor</label>
+<input type="text" name="cor" value="{{colaborador['cor']}}">
+</div>
+
+<div>
+<label>Escolaridade</label>
+<input type="text" name="escolaridade" value="{{colaborador['escolaridade']}}">
+</div>
+
+<div>
+<label>Função</label>
+<input type="text" name="funcao" value="{{colaborador['funcao']}}">
+</div>
+
+<div>
+<label>Salário</label>
+<input type="text" name="salario" value="{{colaborador['salario']}}">
+</div>
+
+<div>
+<label>Nome da Mãe</label>
+<input type="text" name="nome_mae" value="{{colaborador['nome_mae']}}">
+</div>
+
+<div>
+<label>Nome do Pai</label>
+<input type="text" name="nome_pai" value="{{colaborador['nome_pai']}}">
+</div>
+
+<div>
+<label>Admissão</label>
+<input type="date" name="admissao" value="{{colaborador['admissao']}}">
+</div>
+
+<div>
+<label>Data Exame</label>
+<input type="date" name="data_exame" value="{{colaborador['data_exame']}}">
+</div>
+
+<div>
+<label>CPF</label>
+<input type="text" name="cpf" value="{{colaborador['cpf']}}">
+</div>
+
+<div>
+<label>RG</label>
+<input type="text" name="rg" value="{{colaborador['rg']}}">
+</div>
+
+<div>
+<label>Título</label>
+<input type="text" name="titulo" value="{{colaborador['titulo']}}">
+</div>
+
+<div>
+<label>Reservista</label>
+<input type="text" name="reservista" value="{{colaborador['reservista']}}">
+</div>
+
+<div>
+<label>CNH</label>
+<input type="text" name="cnh" value="{{colaborador['cnh']}}">
+</div>
+
+<div>
+<label>PIS</label>
+<input type="text" name="pis" value="{{colaborador['pis']}}">
+</div>
+
+<h3 style="grid-column:span 2;margin-top:20px;">Dados Bancários</h3>
+
+<div>
+<label>Banco</label>
+<input type="text" name="banco" value="{{colaborador['banco']}}">
+</div>
+
+<div>
+<label>Agência</label>
+<input type="text" name="agencia" value="{{colaborador['agencia']}}">
+</div>
+
+<div>
+<label>Conta</label>
+<input type="text" name="conta" value="{{colaborador['conta']}}">
+</div>
+
+<div>
+<label>Tipo de Conta</label>
+
+<select name="tipo_conta">
+
+<option value="Corrente"
+{% if colaborador["tipo_conta"] == "Corrente" %}selected{% endif %}>
+Conta Corrente
+</option>
+
+<option value="Poupanca"
+{% if colaborador["tipo_conta"] == "Poupanca" %}selected{% endif %}>
+Conta Poupança
+</option>
+
+<option value="Salario"
+{% if colaborador["tipo_conta"] == "Salario" %}selected{% endif %}>
+Conta Salário
+</option>
+
+</select>
+
+</div>
+
+<div>
+<label>Status</label>
+
+<select name="status">
+
+<option value="Admitido"
+{% if colaborador["status"] == "Admitido" %}selected{% endif %}>
+Admitido
+</option>
+
+<option value="Não Admitido"
+{% if colaborador["status"] == "Não Admitido" %}selected{% endif %}>
+Não Admitido
+</option>
+
+</select>
+
+</div>
+
+<h3 style="grid-column:span 2;margin-top:20px;">Dependente</h3>
+
+<div>
+<label>Nome Dependente</label>
+<input type="text" name="dependente_nome" value="{{colaborador['dependente_nome']}}">
+</div>
+
+<div>
+<label>CPF Dependente</label>
+<input type="text" name="dependente_cpf" value="{{colaborador['dependente_cpf']}}">
+</div>
+
+<div>
+<label>Mãe Dependente</label>
+<input type="text" name="dependente_mae" value="{{colaborador['dependente_mae']}}">
+</div>
+
+<div>
+<label>Naturalidade Dependente</label>
+<input type="text" name="dependente_naturalidade" value="{{colaborador['dependente_naturalidade']}}">
+</div>
+
+<div style="grid-column:span 2;margin-top:20px;">
+
+<button style="
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+">
+Salvar Alterações
+</button>
+
+<a href="/colaboradores" style="
+display:block;
+margin-top:10px;
+padding:12px;
+background:#64748b;
+color:white;
+text-align:center;
+text-decoration:none;
+border-radius:6px;
+">
+Cancelar
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

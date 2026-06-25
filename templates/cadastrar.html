@@ -1,0 +1,734 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* CARD */
+
+.card{
+
+position:relative;
+
+overflow:hidden;
+
+background:rgba(15,23,42,0.72);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+border-radius:28px;
+
+padding:30px;
+
+margin-bottom:30px;
+
+box-shadow:
+0 10px 35px rgba(0,0,0,0.35);
+
+animation:fadeCard 0.8s ease;
+
+}
+
+@keyframes fadeCard{
+
+from{
+opacity:0;
+transform:translateY(35px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.card::before{
+
+content:"";
+
+position:absolute;
+
+width:250px;
+height:250px;
+
+background:rgba(255,255,255,0.04);
+
+border-radius:50%;
+
+top:-120px;
+right:-120px;
+
+}
+
+/* TITULOS */
+
+.card h2{
+
+font-size:28px;
+
+margin-bottom:25px;
+
+font-weight:800;
+
+background:linear-gradient(
+to right,
+#60a5fa,
+#c084fc
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.card h3{
+
+margin-top:30px;
+margin-bottom:18px;
+
+font-size:18px;
+
+color:#e2e8f0;
+
+padding-bottom:10px;
+
+border-bottom:1px solid rgba(255,255,255,0.08);
+
+display:flex;
+align-items:center;
+gap:10px;
+
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(240px,1fr));
+
+gap:20px;
+
+}
+
+/* LABEL */
+
+label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-size:14px;
+
+font-weight:600;
+
+color:#cbd5e1;
+
+}
+
+/* INPUT */
+
+input,
+select{
+
+width:100%;
+
+padding:14px 16px;
+
+border:none;
+
+outline:none;
+
+border-radius:16px;
+
+background:rgba(255,255,255,0.05);
+
+border:1px solid rgba(255,255,255,0.08);
+
+color:white;
+
+font-size:14px;
+
+transition:0.35s;
+
+}
+
+input::placeholder{
+
+color:#94a3b8;
+
+}
+
+input:focus,
+select:focus{
+
+border-color:#60a5fa;
+
+box-shadow:
+0 0 20px rgba(96,165,250,0.25);
+
+transform:translateY(-2px);
+
+background:rgba(255,255,255,0.08);
+
+}
+
+/* BOTÕES */
+
+.btn,
+.btn-secondary,
+.btn-excel{
+
+position:relative;
+
+overflow:hidden;
+
+padding:14px 22px;
+
+border:none;
+
+border-radius:16px;
+
+font-size:14px;
+
+font-weight:700;
+
+cursor:pointer;
+
+text-decoration:none;
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+gap:10px;
+
+transition:0.35s;
+
+}
+
+/* BTN PRIMARY */
+
+.btn{
+
+background:linear-gradient(
+135deg,
+#2563eb,
+#60a5fa
+);
+
+color:white;
+
+box-shadow:
+0 10px 25px rgba(37,99,235,0.35);
+
+}
+
+/* BTN SECONDARY */
+
+.btn-secondary{
+
+background:linear-gradient(
+135deg,
+#7c3aed,
+#c084fc
+);
+
+color:white;
+
+box-shadow:
+0 10px 25px rgba(124,58,237,0.35);
+
+}
+
+/* BTN EXCEL */
+
+.btn-excel{
+
+background:linear-gradient(
+135deg,
+#16a34a,
+#4ade80
+);
+
+color:white;
+
+box-shadow:
+0 10px 25px rgba(22,163,74,0.35);
+
+}
+
+/* EFEITO BOTÃO */
+
+.btn::before,
+.btn-secondary::before,
+.btn-excel::before{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.25),
+transparent
+);
+
+transform:translateX(-100%);
+
+}
+
+.btn:hover::before,
+.btn-secondary:hover::before,
+.btn-excel:hover::before{
+
+animation:shine 1s;
+
+}
+
+@keyframes shine{
+
+100%{
+transform:translateX(100%);
+}
+
+}
+
+.btn:hover,
+.btn-secondary:hover,
+.btn-excel:hover{
+
+transform:
+translateY(-4px)
+scale(1.03);
+
+filter:brightness(1.08);
+
+}
+
+/* FILE INPUT */
+
+input[type="file"]{
+
+padding:12px;
+
+cursor:pointer;
+
+}
+
+/* SELECT */
+
+select{
+
+appearance:none;
+
+}
+
+/* FORM ACTIONS */
+
+.form-actions{
+
+display:flex;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+margin-top:20px;
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:700px){
+
+.card{
+
+padding:22px;
+
+}
+
+.card h2{
+
+font-size:22px;
+
+}
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.form-actions{
+
+flex-direction:column;
+
+}
+
+.btn,
+.btn-secondary,
+.btn-excel{
+
+width:100%;
+
+}
+
+}
+
+</style>
+
+<!-- IMPORTAR PLANILHA -->
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-file-import"></i>
+Importar Colaboradores
+</h2>
+
+<form action="/importar_excel"
+method="post"
+enctype="multipart/form-data">
+
+<div class="grid">
+
+<div>
+
+<label>Selecionar Planilha Excel</label>
+
+<input
+type="file"
+name="arquivo"
+accept=".xlsx,.xls"
+required>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="form-actions">
+
+<button type="submit" class="btn-secondary">
+
+<i class="fa-solid fa-upload"></i>
+
+Importar Planilha
+
+</button>
+
+<a href="/exportar_excel" class="btn-excel">
+
+<i class="fa-solid fa-file-excel"></i>
+
+Exportar Excel Atual
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- CADASTRO -->
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-user-plus"></i>
+Cadastrar Colaborador
+</h2>
+
+<form method="post">
+
+<!-- DADOS PESSOAIS -->
+
+<h3>
+<i class="fa-solid fa-user"></i>
+Dados Pessoais
+</h3>
+
+<div class="grid">
+
+<div>
+<label>Nome</label>
+<input name="nome" required placeholder="Digite o nome">
+</div>
+
+<div>
+<label>CPF</label>
+<input name="cpf" placeholder="000.000.000-00">
+</div>
+
+<div>
+<label>RG</label>
+<input name="rg" placeholder="Digite o RG">
+</div>
+
+<div>
+<label>Data de Nascimento</label>
+<input type="date" name="data_nascimento">
+</div>
+
+<div>
+<label>Telefone</label>
+<input type="tel" name="telefone" placeholder="(61) 99999-9999">
+</div>
+
+<div>
+<label>Cor</label>
+<input name="cor" placeholder="Digite a cor">
+</div>
+
+<div>
+<label>Escolaridade</label>
+<input name="escolaridade" placeholder="Escolaridade">
+</div>
+
+</div>
+
+<!-- ENDEREÇO -->
+
+<h3>
+<i class="fa-solid fa-location-dot"></i>
+Endereço
+</h3>
+
+<div class="grid">
+
+<div>
+<label>Endereço</label>
+<input name="endereco">
+</div>
+
+<div>
+<label>Bairro</label>
+<input name="bairro">
+</div>
+
+<div>
+<label>Cidade</label>
+<input name="cidade">
+</div>
+
+<div>
+<label>CEP</label>
+<input name="cep">
+</div>
+
+<div>
+<label>Naturalidade</label>
+<input name="naturalidade">
+</div>
+
+</div>
+
+<!-- PROFISSIONAL -->
+
+<h3>
+<i class="fa-solid fa-briefcase"></i>
+Dados Profissionais
+</h3>
+
+<div class="grid">
+
+<div>
+<label>Função</label>
+<input name="funcao">
+</div>
+
+<div>
+<label>Salário</label>
+<input type="number" step="0.01" name="salario">
+</div>
+
+<div>
+<label>Data de Admissão</label>
+<input type="date" name="admissao">
+</div>
+
+<div>
+<label>Data do Exame</label>
+<input type="date" name="data_exame">
+</div>
+
+<div>
+<label>PIS</label>
+<input name="pis">
+</div>
+
+</div>
+
+<!-- BANCÁRIOS -->
+
+<h3>
+<i class="fa-solid fa-building-columns"></i>
+Dados Bancários
+</h3>
+
+<div class="grid">
+
+<div>
+<label>Banco</label>
+<input name="banco">
+</div>
+
+<div>
+<label>Agência</label>
+<input name="agencia">
+</div>
+
+<div>
+<label>Conta</label>
+<input name="conta">
+</div>
+
+<div>
+<label>Tipo de Conta</label>
+
+<select name="tipo_conta">
+
+<option value="">Selecionar</option>
+
+<option value="Corrente">
+Conta Corrente
+</option>
+
+<option value="Poupanca">
+Conta Poupança
+</option>
+
+<option value="Salario">
+Conta Salário
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- DOCUMENTOS -->
+
+<h3>
+<i class="fa-solid fa-id-card"></i>
+Documentos
+</h3>
+
+<div class="grid">
+
+<div>
+<label>Título de Eleitor</label>
+<input name="titulo">
+</div>
+
+<div>
+<label>Reservista</label>
+<input name="reservista">
+</div>
+
+<div>
+<label>CNH</label>
+<input name="cnh">
+</div>
+
+</div>
+
+<!-- FILIAÇÃO -->
+
+<h3>
+<i class="fa-solid fa-people-roof"></i>
+Filiação
+</h3>
+
+<div class="grid">
+
+<div>
+<label>Nome da Mãe</label>
+<input name="nome_mae">
+</div>
+
+<div>
+<label>Nome do Pai</label>
+<input name="nome_pai">
+</div>
+
+</div>
+
+<!-- DEPENDENTES -->
+
+<h3>
+<i class="fa-solid fa-child"></i>
+Dependentes
+</h3>
+
+<div class="grid">
+
+<div>
+<label>Nome do Dependente</label>
+<input name="dependente_nome">
+</div>
+
+<div>
+<label>CPF do Dependente</label>
+<input name="dependente_cpf">
+</div>
+
+<div>
+<label>Nome da Mãe do Dependente</label>
+<input name="dependente_mae">
+</div>
+
+<div>
+<label>Naturalidade do Dependente</label>
+<input name="dependente_nascimento">
+</div>
+
+</div>
+
+<br>
+
+<div class="form-actions">
+
+<button
+type="submit"
+name="acao"
+value="salvar"
+class="btn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Salvar Colaborador
+
+</button>
+
+<a href="/exportar_excel" class="btn-excel">
+
+<i class="fa-solid fa-file-excel"></i>
+
+Exportar Excel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

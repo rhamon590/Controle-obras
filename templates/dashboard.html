@@ -1,0 +1,644 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+:root{
+    --bg:#0f172a;
+    --card:#111827cc;
+    --border:#1f2937;
+    --text:#f9fafb;
+    --muted:#9ca3af;
+
+    --azul:#3b82f6;
+    --verde:#22c55e;
+    --vermelho:#ef4444;
+    --roxo:#8b5cf6;
+}
+
+/* FUNDO */
+
+body{
+    background:
+    radial-gradient(circle at top left,#1e3a8a 0%,transparent 25%),
+    radial-gradient(circle at bottom right,#7c3aed 0%,transparent 25%),
+    linear-gradient(135deg,#020617,#0f172a);
+
+    min-height:100vh;
+    color:var(--text);
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    animation:fadeDashboard 1s ease;
+}
+
+@keyframes fadeDashboard{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HEADER */
+
+.dashboard-header{
+    margin-bottom:30px;
+}
+
+.dashboard-header h2{
+    font-size:32px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.dashboard-header p{
+    color:var(--muted);
+    margin-top:5px;
+}
+
+/* CARDS */
+
+.cards-dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card-dashboard{
+    position:relative;
+    overflow:hidden;
+
+    background:rgba(17,24,39,0.7);
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:22px;
+    padding:25px;
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    transition:0.4s;
+    animation:cardEntrada 0.8s ease;
+}
+
+.card-dashboard::before{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    top:-120px;
+    right:-120px;
+}
+
+.card-dashboard:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+@keyframes cardEntrada{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card-dashboard i{
+    font-size:32px;
+    padding:20px;
+    border-radius:18px;
+    color:white;
+}
+
+.card-dashboard span{
+    color:#d1d5db;
+    font-size:14px;
+}
+
+.card-dashboard h3{
+    font-size:34px;
+    margin-top:5px;
+}
+
+/* CORES */
+
+.azul i{
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+}
+
+.verde i{
+    background:linear-gradient(135deg,#16a34a,#4ade80);
+}
+
+.vermelho i{
+    background:linear-gradient(135deg,#dc2626,#f87171);
+}
+
+.roxo i{
+    background:linear-gradient(135deg,#7c3aed,#a78bfa);
+}
+
+/* GRÁFICOS */
+
+.graficos-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.grafico-card,
+.ranking-card{
+
+    background:rgba(17,24,39,0.7);
+    backdrop-filter:blur(14px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:22px;
+    padding:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+    animation:fadeDashboard 1s ease;
+}
+
+.grafico-card h3,
+.ranking-card h3{
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* ALTURA DOS GRÁFICOS */
+
+#graficoFuncoes,
+#graficoPizza{
+    height:320px !important;
+}
+
+/* RANKING */
+
+#rankingFuncoes li,
+#rankingNaoAdmitidos li {
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:14px;
+    border-radius:14px;
+
+    margin-bottom:10px;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    transition:0.3s;
+}
+
+#rankingFuncoes li:hover,
+#rankingNaoAdmitidos li:hover{
+
+    transform:translateX(5px);
+
+    background:rgba(255,255,255,0.08);
+}
+
+.funcao-link{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+}
+
+.posicao{
+    font-weight:bold;
+    color:#60a5fa;
+}
+
+.qtd{
+    font-weight:bold;
+    color:#f9fafb;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:40px;
+    padding:20px;
+    text-align:center;
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .graficos-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:700px){
+
+    section[style]{
+        grid-template-columns:1fr !important;
+    }
+
+}
+
+</style>
+
+<div class="dashboard">
+
+<header class="dashboard-header">
+    <h2>
+        <i class="fa-solid fa-chart-line"></i>
+        Dashboard
+    </h2>
+    <p>Painel de gestão de colaboradores</p>
+</header>
+
+<section class="cards-dashboard">
+
+<div class="card-dashboard azul">
+<i class="fa-solid fa-users"></i>
+<div>
+<span>Total Colaboradores</span>
+<h3 class="contador" data-numero="{{ total_colaboradores }}">0</h3>
+</div>
+</div>
+
+<div class="card-dashboard verde">
+<i class="fa-solid fa-user-check"></i>
+<div>
+<span>Admitidos</span>
+<h3 class="contador" data-numero="{{ total_admitidos }}">0</h3>
+</div>
+</div>
+
+<div class="card-dashboard vermelho">
+<i class="fa-solid fa-user-xmark"></i>
+<div>
+<span>Não Admitidos</span>
+<h3 class="contador" data-numero="{{ total_nao_admitidos }}">0</h3>
+</div>
+</div>
+
+<div class="card-dashboard roxo">
+<i class="fa-solid fa-briefcase"></i>
+<div>
+<span>Total Funções</span>
+<h3 class="contador" data-numero="{{ funcoes | length }}">0</h3>
+</div>
+</div>
+
+</section>
+
+<section class="graficos-grid">
+
+<div class="grafico-card">
+<h3>
+<i class="fa-solid fa-chart-column"></i>
+Funcionários por Função
+</h3>
+<canvas id="graficoFuncoes"></canvas>
+</div>
+
+<div class="grafico-card">
+<h3>
+<i class="fa-solid fa-chart-pie"></i>
+Status Colaboradores
+</h3>
+<canvas id="graficoPizza"></canvas>
+</div>
+
+</section>
+
+<section style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+
+<div class="ranking-card">
+<h3>
+<i class="fa-solid fa-trophy"></i>
+Ranking de Funções (Top 5)
+</h3>
+<ul id="rankingFuncoes"></ul>
+</div>
+
+<div class="ranking-card">
+<h3>
+<i class="fa-solid fa-triangle-exclamation"></i>
+Ranking NÃO Admitidos (Top 5)
+</h3>
+<ul id="rankingNaoAdmitidos"></ul>
+</div>
+
+</section>
+
+<footer class="footer">
+    Desenvolvido por Rhamon Vieira Borges
+</footer>
+
+</div>
+
+<script>
+
+// DADOS
+const funcoes = {{ funcoes | safe }};
+const quantidades = {{ quantidades | safe }};
+
+const funcoesNao = {{ funcoes_nao | safe }};
+const quantidadesNao = {{ quantidades_nao | safe }};
+
+const totalAdmitidos = {{ total_admitidos }};
+const totalNaoAdmitidos = {{ total_nao_admitidos }};
+
+// CONTADOR
+document.querySelectorAll(".contador").forEach(el => {
+
+const numeroFinal = +el.dataset.numero;
+let contador = 0;
+const velocidade = numeroFinal / 50;
+
+function atualizar(){
+
+contador += velocidade;
+
+if(contador < numeroFinal){
+
+el.innerText = Math.floor(contador);
+
+requestAnimationFrame(atualizar);
+
+}else{
+
+el.innerText = numeroFinal;
+
+}
+
+}
+
+atualizar();
+
+});
+
+// CORES
+function gerarCores(qtd){
+
+const cores = [];
+
+for(let i=0;i<qtd;i++){
+
+const hue = i * 360 / qtd;
+
+cores.push(`hsl(${hue},70%,55%)`);
+
+}
+
+return cores;
+
+}
+
+const cores = gerarCores(funcoes.length);
+
+// RANKING FUNÇÕES
+const ranking = funcoes.map((funcao,index)=>({
+
+funcao:funcao,
+quantidade:quantidades[index]
+
+}))
+.sort((a,b)=>b.quantidade-a.quantidade)
+.slice(0,5);
+
+const listaRanking = document.getElementById("rankingFuncoes");
+
+ranking.forEach((item,index)=>{
+
+const li = document.createElement("li");
+
+li.innerHTML = `
+
+<div style="display:flex; justify-content:space-between; width:100%;">
+
+<div style="display:flex; gap:10px;">
+
+<span class="posicao">${index+1}º</span>
+
+<a href="/colaboradores/${encodeURIComponent(item.funcao)}" class="funcao-link">
+${item.funcao}
+</a>
+
+</div>
+
+<span class="qtd">${item.quantidade}</span>
+
+</div>
+
+`;
+
+listaRanking.appendChild(li);
+
+});
+
+// RANKING NÃO ADMITIDOS
+const rankingNao = funcoesNao.map((funcao,index)=>({
+
+funcao:funcao,
+quantidade:quantidadesNao[index]
+
+}))
+.sort((a,b)=>b.quantidade-a.quantidade)
+.slice(0,5);
+
+const listaRankingNao = document.getElementById("rankingNaoAdmitidos");
+
+rankingNao.forEach((item,index)=>{
+
+const li = document.createElement("li");
+
+li.innerHTML = `
+
+<div style="display:flex; justify-content:space-between; width:100%;">
+
+<div style="display:flex; gap:10px;">
+
+<span class="posicao">${index+1}º</span>
+
+<a href="/colaboradores/${encodeURIComponent(item.funcao)}" class="funcao-link">
+${item.funcao}
+</a>
+
+</div>
+
+<span class="qtd">${item.quantidade}</span>
+
+</div>
+
+`;
+
+listaRankingNao.appendChild(li);
+
+});
+
+// ANIMAÇÃO DOS RANKINGS
+
+const itensRanking = document.querySelectorAll(
+"#rankingFuncoes li, #rankingNaoAdmitidos li"
+);
+
+itensRanking.forEach((item,index)=>{
+
+item.style.opacity = "0";
+item.style.transform = "translateY(20px)";
+
+setTimeout(()=>{
+
+item.style.transition = "0.5s";
+item.style.opacity = "1";
+item.style.transform = "translateY(0)";
+
+}, index * 120);
+
+});
+
+// GRÁFICO BARRAS
+
+const ctxFuncoes = document.getElementById("graficoFuncoes");
+
+new Chart(ctxFuncoes,{
+
+type:"bar",
+
+data:{
+labels:funcoes,
+
+datasets:[{
+label:"Funcionários",
+data:quantidades,
+backgroundColor:cores,
+borderRadius:12
+}]
+},
+
+options:{
+
+responsive:true,
+maintainAspectRatio:false,
+
+animation:{
+duration:2000,
+easing:'easeOutBounce'
+},
+
+plugins:{
+
+tooltip:{
+backgroundColor:"#111827",
+padding:12
+},
+
+legend:{
+display:false
+}
+
+},
+
+scales:{
+
+x:{
+grid:{
+display:false
+},
+ticks:{
+color:"#fff"
+}
+},
+
+y:{
+beginAtZero:true,
+ticks:{
+precision:0,
+color:"#fff"
+},
+grid:{
+color:"rgba(255,255,255,0.08)"
+}
+}
+
+}
+
+}
+
+});
+
+// DONUT
+
+const ctxPizza = document.getElementById("graficoPizza");
+
+new Chart(ctxPizza,{
+
+type:"doughnut",
+
+data:{
+labels:["Admitidos","Não Admitidos"],
+
+datasets:[{
+data:[totalAdmitidos,totalNaoAdmitidos],
+backgroundColor:["#22c55e","#ef4444"],
+borderWidth:0
+}]
+},
+
+options:{
+
+responsive:true,
+maintainAspectRatio:false,
+
+cutout:"65%",
+
+animation:{
+duration:2000,
+easing:'easeOutExpo'
+},
+
+plugins:{
+
+legend:{
+position:"bottom",
+labels:{
+color:"#fff"
+}
+}
+
+}
+
+}
+
+});
+
+</script>
+
+{% endblock %}
